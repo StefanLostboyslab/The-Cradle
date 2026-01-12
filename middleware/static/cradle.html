@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>whatt.io - The Cradle // CONTROL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            /* High-Fidelity Design Tokens from whatt-api-playground */
+            --bg-body: #0a0a0a;
+            /* rgb(10, 10, 10) */
+            --bg-card: #1a1a1a;
+            /* rgb(26, 26, 26) */
+            --bg-input: #0a0a0a;
+
+            --primary: #00f3ff;
+            /* rgb(0, 243, 255) */
+            --primary-dim: rgba(0, 243, 255, 0.1);
+
+            /* The specific neon shadow from reference */
+            --shadow-neon: 0px 0px 5px 0px rgb(0, 243, 255), 0px 0px 20px 0px rgb(0, 243, 255);
+
+            --text-main: #e0ffff;
+            /* rgb(224, 255, 255) - Light Cyan */
+            --text-muted: #94a3b8;
+
+            --border-color: #00363a;
+            /* rgb(0, 54, 58) - Deep Teal */
+            --border-active: #00f3ff;
+
+            --radius: 8px;
+            --font-head: 'Orbitron', sans-serif;
+            --font-body: 'JetBrains Mono', monospace;
+        }
+
+
+
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            /* Top Glow Gradient match */
+            background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 243, 255, 0.1), rgba(0, 0, 0, 0));
+            background-repeat: no-repeat;
+            background-size: 100% 2px;
+            background-position: top;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            position: relative;
+        }
+
+        header {
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: var(--font-head);
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 0;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 20px var(--primary-dim);
+        }
+
+        h2 {
+            margin-top: 10px;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+
+        .counter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.2s;
+            box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+        }
+
+        /* Glass effect gradient on hover */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary-dim);
+            box-shadow: 0 0 30px var(--primary-glow);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .entity-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .entity-badge {
+            background: rgba(6, 182, 212, 0.1);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            border: 1px solid rgba(6, 182, 212, 0.2);
+        }
+
+        /* Status Indicators */
+        .status-bar {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            background: rgba(15, 23, 42, 0.5);
+            padding: 8px 16px;
+            border-radius: 99px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #ef4444;
+            /* red-500 */
+            box-shadow: 0 0 8px rgba(239, 68, 68, 0.5);
+        }
+
+        .status-dot.active {
+            background-color: #22c55e;
+            /* green-500 */
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+        }
+
+        /* Settings Button */
+
+
+        button.settings-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 4px;
+            /* Tech square */
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        button.settings-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: 0 0 10px var(--primary-dim);
+            text-shadow: 0 0 5px var(--primary);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(4px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            z-index: 100;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            padding: 32px;
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 500px;
+            border: 2px solid var(--primary);
+            /* Heavy Cyan Border */
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.4), inset 0 0 10px rgba(0, 243, 255, 0.1);
+            /* Inner+Outer Glow */
+            transform: translateY(20px);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .modal-overlay.open .modal {
+            transform: translateY(0);
+        }
+
+        .modal h3 {
+            margin-top: 0;
+            color: var(--text-main);
+            /* White text as per ref */
+            font-family: var(--font-head);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+
+        .modal h3::before {
+            content: '!';
+            background: var(--primary);
+            color: #000;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+            /* Tech Shape */
+        }
+
+        .form-group label {
+            font-family: var(--font-head);
+            color: var(--primary);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            background: #000;
+            border: 1px solid var(--border-color);
+            color: var(--primary);
+            padding: 12px;
+            width: 100%;
+            box-sizing: border-box;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            margin-bottom: 20px;
+            transition: all 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px var(--primary-dim);
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        button.btn-secondary {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            /* Added explicit border */
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: var(--font-body);
+        }
+
+        button.btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: 0 0 10px var(--primary-dim);
+        }
+
+        button.btn-primary {
+            background: var(--primary);
+            color: #0a0a0a;
+            border: none;
+            padding: 8px 24px;
+            border-radius: 4px;
+            /* Tech square */
+            font-weight: 700;
+            font-family: var(--font-head);
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: var(--shadow-neon);
+            transition: all 0.2s;
+        }
+
+        button.btn-primary:hover {
+            opacity: 0.9;
+            box-shadow: 0 0 30px var(--primary);
+        }
+
+
+
+        /* Explorer Section */
+        .explorer-section {
+            margin-top: 60px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 40px;
+        }
+
+        .explorer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        /* Scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #000;
+            border-left: 1px solid var(--border-color);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+            box-shadow: 0 0 5px var(--primary);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #fff;
+        }
+
+        /* Global Inputs & Selects to prevent white boxes */
+        input,
+        select,
+        textarea {
+            background: rgba(0, 0, 0, 0.5) !important;
+            border: 1px solid var(--border-color) !important;
+            color: #fff !important;
+            font-family: var(--font-mono) !important;
+            border-radius: 4px !important;
+            padding: 8px !important;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+        }
+
+        /* Data Explorer Grid */
+        .explorer-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 20px;
+            height: 50vh;
+        }
+
+        .data-list {
+            background: #050505;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 2px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .data-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .data-item:last-child {
+            border-bottom: none;
+        }
+
+        .data-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            object-fit: contain;
+            background: #fff;
+        }
+
+        select.team-select {
+            background: var(--bg-input);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 1rem;
+            min-width: 250px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <img src="/static/logo_whatt.png" alt="whatt.io" style="height: 60px; margin-bottom: 20px;">
+            <h1>The Cradle</h1>
+            <h2>Global Identification Sequence Control</h2>
+
+            <div class="status-bar">
+                <div class="status-item">
+                    <div class="status-dot" id="status-whatt"></div> whatt.io
+                </div>
+                <div class="status-item">
+                    <div class="status-dot" id="status-sp"></div> SimplyPrint
+                </div>
+                <div class="status-item">
+                    <div class="status-dot active" id="status-bridge"></div> Bridge
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; justify-content: center; margin-top: 20px;">
+                <button class="settings-btn" onclick="openSettings()">
+                    ⚙️ Configuration
+                </button>
+                <button class="settings-btn" onclick="openDiagnostics()">
+                    🩺 Diagnostics
+                </button>
+            </div>
+        </header>
+
+        <div class="counter-grid" id="grid">
+            <!-- JS Injects Cards -->
+        </div>
+
+        <!-- Actions Removed: Sequence editing is now in Settings -->
+
+        <!-- Data Explorer -->
+        <section class="explorer-section">
+            <div class="explorer-header">
+                <h2>Active Context</h2>
+                <select id="team-select" class="team-select" onchange="loadContext(this.value)">
+                    <option value="" disabled selected>Select Active Team...</option>
+                </select>
+            </div>
+
+            <div class="explorer-grid">
+                <div class="card" style="padding: 0; overflow: hidden;">
+                    <div style="padding: 20px; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                        <h3 style="margin:0; font-size: 1.1rem; color: var(--primary);">Categories</h3>
+                    </div>
+                    <div class="data-list" id="cat-list">
+                        <div style="padding: 20px; color: var(--text-muted); text-align: center;">Select a team to view
+                            categories</div>
+                    </div>
+                </div>
+
+                <div class="card" style="padding: 0; overflow: hidden;">
+                    <div style="padding: 20px; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                        <h3 style="margin:0; font-size: 1.1rem; color: var(--primary);">Products</h3>
+                    </div>
+                    <div class="data-list" id="prod-list">
+                        <div style="padding: 20px; color: var(--text-muted); text-align: center;">Select a team to view
+                            products</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Access Criteria Modal (Settings) -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal">
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; border-bottom: 1px solid var(--border-color); padding-bottom: 16px;">
+                <h3 style="margin: 0; border: none; padding: 0;">
+                    <span style="color: var(--primary); margin-right: 8px;">🛡️</span>
+                    ACCESS_CRITERIA
+                </h3>
+                <button onclick="closeSettings()"
+                    style="background:none; border:none; color: var(--primary); font-size: 1.5rem; cursor: pointer;">&times;</button>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                <div class="form-group">
+                    <label>👤 Operator Name (Optional)</label>
+                    <input type="text" id="cfg_operator" placeholder="Stefan R&D">
+                </div>
+                <div class="form-group">
+                    <label>📍 Location (Optional)</label>
+                    <input type="text" id="cfg_location" placeholder="Lab 1">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>🗝️ Private Key (Bearer Token)</label>
+                <input type="password" id="cfg_whatt_key" placeholder="••••••••••••••••••••••••">
+                <div style="font-size: 0.7rem; color: var(--primary); margin-top: -10px; margin-bottom: 20px;">* Keys
+                    are stored locally in config.json.</div>
+            </div>
+
+            <div style="border-top: 1px solid var(--border-color); margin: 20px 0; padding-top: 20px;">
+                <h4
+                    style="color: var(--primary); margin: 0 0 16px 0; text-transform: uppercase; font-family: var(--font-head); font-size: 0.9rem;">
+                    ● Core Sequence Manager
+                </h4>
+                <div id="seq-editor"
+                    style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px;">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+
+            <div style="border-top: 1px solid var(--border-color); margin: 20px 0; padding-top: 20px;">
+                <h4
+                    style="color: var(--primary); margin: 0 0 16px 0; text-transform: uppercase; font-family: var(--font-head); font-size: 0.9rem;">
+                    ● SimplyPrint Integration
+                </h4>
+
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 16px;">
+                    <div class="form-group">
+                        <label>User ID</label>
+                        <input type="text" id="cfg_sp_user_id" placeholder="20404">
+                    </div>
+                    <div class="form-group">
+                        <label>API Token</label>
+                        <input type="password" id="cfg_sp_key" placeholder="••••••••••••">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Print Farms (Organizations)</label>
+                    <div id="farm-list" style="margin-bottom: 12px;">
+                        <!-- Farms injected here -->
+                    </div>
+
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="new_farm_name" placeholder="Farm Name" style="margin:0; flex: 2;">
+                        <input type="text" id="new_farm_id" placeholder="ID" style="margin:0; flex: 1;">
+                        <button class="btn-secondary" onclick="addFarm()"
+                            style="border: 1px solid var(--border-color); padding: 0 16px; color: var(--primary);">ADD</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-actions"
+                style="border-top: 1px solid var(--border-color); padding-top: 20px; margin-top: 20px;">
+                <button class="btn-primary" onclick="saveSettings()" style="width: 100%;">Save Configuration</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Diagnostics Modal -->
+    <div class="modal-overlay" id="diagnosticsModal">
+        <div class="modal" style="max-width: 800px;">
+            <h3>System Diagnostics</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px;">
+                Inspect raw API responses from the middleware.
+            </p>
+
+            <div style="display: flex; gap: 12px; margin-bottom: 20px;">
+                <button class="btn-secondary" onclick="runDiagnostics('teams')"
+                    style="border: 1px solid var(--border-color);">Test Teams</button>
+                <button class="btn-secondary" onclick="runDiagnostics('cats')"
+                    style="border: 1px solid var(--border-color);">Test Categories</button>
+            </div>
+
+            <div class="form-group">
+                <label>Raw Output</label>
+                <textarea id="diag_output"
+                    style="width: 100%; height: 300px; background: #000; color: #0f0; font-family: monospace; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color);"
+                    readonly></textarea>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeDiagnostics()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <!-- Claim Modal -->
+    <div class="modal-overlay" id="claimModal">
+        <div class="modal" style="max-width: 400px;">
+            <h3>Claim New ID</h3>
+            <div id="claim-context" style="margin-bottom: 20px;">
+                <!-- Type and Next ID -->
+            </div>
+
+            <div class="form-group">
+                <label>Name / Title / Project</label>
+                <input type="text" id="claim_name" placeholder="e.g. Prototype V1" autofocus>
+            </div>
+
+            <div class="form-group">
+                <label>📍 Location (3D Print Farm)</label>
+                <select id="claim_location"
+                    style="width: 100%; padding: 8px; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); color: #fff; border-radius: 4px;">
+                    <option value="">Select Location...</option>
+                </select>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeClaimModal()">Cancel</button>
+                <button class="btn-primary" onclick="confirmClaim()">CONFIRM CLAIM</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ENTITIES = [
+            { id: 'PRD', name: 'Product' },
+            { id: 'PRT', name: 'Part' },
+            { id: 'MTL', name: 'Material' },
+            { id: 'MAC', name: 'Machine' }
+        ];
+        let currentCounters = {};
+        let localFarms = [];
+
+        // --- Core Logic ---
+        async function fetchCounters() {
+            try {
+                const res = await fetch('/api/counters');
+                currentCounters = await res.json();
+                render();
+            } catch (e) {
+                console.error(e);
+                alert("Connection Lost: Middleware Offline");
+            }
+        }
+
+        async function checkStatus() {
+            try {
+                const res = await fetch('/api/status');
+                if (res.ok) {
+                    const status = await res.json();
+                    setDot('status-whatt', status.whatt);
+                    setDot('status-sp', status.simplyprint);
+                }
+            } catch (e) {
+                console.log("Status Check Failed");
+            }
+        }
+
+        function setDot(id, active) {
+            const el = document.getElementById(id);
+            if (active) el.classList.add('active');
+            else el.classList.remove('active');
+        }
+
+        function render() {
+            const grid = document.getElementById('grid');
+            grid.innerHTML = '';
+
+            ENTITIES.forEach(ent => {
+                const seq = currentCounters[ent.id] || 0;
+                // Format: ID-Year-Sequence
+                const nextSeq = parseInt(seq) + 1;
+                const nextId = `${ent.id}-26-${String(nextSeq).padStart(5, '0')}`;
+
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.style.textAlign = 'center';
+
+                card.innerHTML = `
+                <div class="card-header" style="justify-content: center; margin-bottom: 20px;">
+                    <span class="entity-name" style="font-size: 1.2rem;">${ent.name}</span>
+                    <span class="entity-badge" style="background: var(--primary); color: #000;">${ent.id}</span>
+                </div>
+                
+                <!-- Hero Section: Last Claimed (Active) -->
+                <div style="margin-bottom: 20px;">
+                    <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px;">ACTIVE ID (Last Claimed)</div>
+                    <div class="neon-text" style="font-family: var(--font-head); font-size: 2rem; color: #fff; text-shadow: 0 0 20px var(--primary); display: flex; align-items: center; justify-content: center; gap: 10px;">
+                        <span id="hero_id_${ent.id}">--</span>
+                        <button id="hero_copy_${ent.id}" onclick="copyHero('${ent.id}')" title="Copy ID + Name"
+                            style="background: transparent; border: 1px solid var(--primary); color: var(--primary); border-radius: 4px; cursor: pointer; padding: 4px 8px; font-size: 1rem;">
+                            📋
+                        </button>
+                    </div>
+                    <div id="hero_name_${ent.id}" style="font-size: 0.9rem; color: var(--primary); margin-top: 4px; height: 1.2em;"></div>
+                </div>
+
+                <!-- Action Section: Next ID -->
+                <div style="background: rgba(255, 255, 255, 0.05); padding: 10px; border-radius: 4px; margin-bottom: 10px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <span style="font-size: 0.8rem; color: var(--text-muted);">Next Available:</span>
+                        <span style="font-family: var(--font-mono); color: #fff;">${nextId}</span>
+                    </div>
+                    <button class="btn-primary" onclick="openClaimModal('${ent.id}', ${nextSeq}, '${nextId}')" style="width: 100%;">
+                        INITIATE CLAIM
+                    </button>
+                </div>
+
+                <div style="margin-top: 20px; border-top: 1px solid var(--border-color); padding-top: 12px; text-align: left;">
+                    <button class="btn-secondary" onclick="viewLog('${ent.id}')" style="float: right; padding: 2px 8px; font-size: 0.7rem; margin-bottom: 8px; border: 1px solid var(--border-color);">FULL LOG</button>
+                    <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Recent Claims</div>
+                    <div id="hist_${ent.id}" style="font-size: 0.75rem; color: var(--text-main); margin-top: 8px; max-height: 120px; overflow-y: auto;">
+                        <!-- Injected via JS -->
+                        <div style="color: var(--text-muted); font-style: italic;">Loading...</div>
+                    </div>
+                </div>
+                `;
+                grid.appendChild(card);
+
+                // Load History
+                loadHistory(ent.id);
+            });
+        }
+
+        async function loadHistory(type) {
+            try {
+                const res = await fetch(`/api/claims?entity_type=${type}&limit=5`);
+                const claims = await res.json();
+                const container = document.getElementById(`hist_${type}`);
+
+                // Update "Hero" (Last Claimed)
+                const heroId = document.getElementById(`hero_id_${type}`);
+                const heroName = document.getElementById(`hero_name_${type}`);
+
+                if (claims && claims.length > 0) {
+                    const last = claims[0];
+                    if (heroId) heroId.innerText = last.id;
+                    if (heroName) heroName.innerText = last.name;
+                    // Update copy button click handler to copy actual text, or just rely on picking up innerText of span
+                } else {
+                    if (heroId) {
+                        heroId.innerText = "NO CLAIMS";
+                        heroId.style.fontSize = "1.2rem"; // Scale down a bit
+                        heroId.style.color = "var(--text-muted)";
+                        heroId.style.textShadow = "none";
+                    }
+                }
+
+                if (claims && claims.length > 0) {
+                    container.innerHTML = claims.map(c => {
+                        const dateObj = new Date(c.timestamp);
+                        const dateStr = dateObj.toLocaleDateString();
+                        const timeStr = dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+                        return `<div style="padding: 6px 0; border-bottom: 1px solid rgba(0,243,255,0.1); display:flex; flex-direction:column;">
+                            <div style="display:flex; justify-content:space-between;">
+                                <span style="color: var(--primary); font-weight:700;">${c.id}</span>
+                                <span style="color: var(--text-muted); font-size: 0.7rem;">${dateStr} ${timeStr}</span>
+                            </div>
+                            <div style="font-size: 0.7rem; color: #fff; margin-top: 2px;">${c.name}</div>
+                            <div style="font-size: 0.65rem; color: var(--text-muted); margin-top: 2px;">
+                                👤 ${c.operator || "?"} | 📍 ${c.location || "?"}
+                            </div>
+                         </div>`;
+                    }).join('');
+                } else {
+                    container.innerHTML = '<div style="color: var(--text-muted); font-style: italic; padding: 4px;">No claims yet.</div>';
+                }
+            } catch (e) {
+                console.log("History Load Error", e);
+                const container = document.getElementById(`hist_${type}`);
+                if (container) container.innerHTML = '<div style="color: red;">Error loading history</div>';
+            }
+        }
+
+        function copyText(elementId) {
+            const el = document.getElementById(elementId);
+            if (el) copyToClipboard(el.innerText);
+        }
+
+        function copyHero(type) {
+            const idEl = document.getElementById(`hero_id_${type}`);
+            const nameEl = document.getElementById(`hero_name_${type}`);
+            if (idEl && nameEl) {
+                // Combine ID and Name
+                const text = `${idEl.innerText} ${nameEl.innerText}`;
+                copyToClipboard(text.trim());
+            }
+        }
+
+        // --- Claim Modal Logic ---
+        let pendingClaim = null;
+
+        function openClaimModal(type, seq, id) {
+            pendingClaim = { type, seq, id };
+
+            // Setup UI Context
+            const ctx = document.getElementById('claim-context');
+            ctx.innerHTML = `
+                <div style="font-size: 0.8rem; color: var(--text-muted);">Claiming Next ${type} ID:</div>
+                <div style="font-size: 1.5rem; color: var(--primary); font-family: var(--font-head);">${id}</div>
+             `;
+
+            document.getElementById('claim_name').value = '';
+
+            // Populate Location Select
+            const locSelect = document.getElementById('claim_location');
+            locSelect.innerHTML = '<option value="">Select Location...</option>';
+
+            // 1. Add Farms from localFarms (fetched during init presumably, or empty)
+            // We need to fetch settings first if not loaded, but usually settings are lazy loaded.
+            // Ideally we load settings on page load to populate farms.
+            // Let's ensure we have farms. If not, maybe try to use what's in settings modal inputs if populated?
+            // Better: Trigger a silent fetch settings if farms are empty.
+
+            localFarms.forEach(f => {
+                const opt = document.createElement('option');
+                opt.value = f.name;
+                opt.innerText = `🖨️ ${f.name}`;
+                locSelect.appendChild(opt);
+            });
+
+            // 2. Add Generic Location if available in hidden inputs or context
+            const genLocInput = document.getElementById('cfg_location');
+            const genLoc = genLocInput ? genLocInput.value : "";
+            if (genLoc) {
+                const opt = document.createElement('option');
+                opt.value = genLoc;
+                opt.innerText = `📍 ${genLoc}`;
+                if (!locSelect.value) { opt.selected = true; }
+                locSelect.appendChild(opt);
+            }
+
+            if (localFarms.length > 0 && !locSelect.value) {
+                locSelect.selectedIndex = 1;
+            }
+
+            document.getElementById('claimModal').classList.add('open');
+            document.getElementById('claim_name').focus();
+        }
+
+        function closeClaimModal() {
+            document.getElementById('claimModal').classList.remove('open');
+            pendingClaim = null;
+        }
+
+        async function confirmClaim() {
+            if (!pendingClaim) return;
+
+            const name = document.getElementById('claim_name').value.trim();
+            const location = document.getElementById('claim_location').value;
+            const operator = document.getElementById('cfg_operator').value || "Unknown";
+
+            if (!name) {
+                alert("Please enter a Name/Title.");
+                return;
+            }
+            if (!location) {
+                alert("Please confirm the Location (Farm).");
+                return;
+            }
+
+            const { type, seq, id } = pendingClaim;
+
+            // 1. Optimistic Update
+            currentCounters[type] = seq;
+
+            try {
+                // 2. Claim API
+                const resp = await fetch('/api/claim', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        type: type,
+                        name: name,
+                        operator: operator,
+                        location: location
+                    })
+                });
+
+                if (!resp.ok) throw new Error("API Error");
+
+                // 3. Clear & Refresh
+                render();
+                showToast(`Claimed: ${id}`);
+                loadHistory(type);
+                closeClaimModal();
+
+            } catch (e) {
+                console.error(e);
+                alert("Failed to claim/sync.");
+            }
+        }
+
+        function viewLog(type) {
+            window.open(`/api/claims?entity_type=${type}&limit=1000`, '_blank');
+        }
+
+        // --- Settings Logic ---
+        function openSettings() {
+            document.getElementById('settingsModal').classList.add('open');
+            refreshSettingsUI();
+        }
+
+        function closeSettings() {
+            document.getElementById('settingsModal').classList.remove('open');
+        }
+
+        function refreshSettingsUI() {
+            fetch('/api/settings').then(res => res.json()).then(data => {
+                document.getElementById('cfg_whatt_key').value = data.whatt_key || '';
+                document.getElementById('cfg_sp_key').value = data.sp_key || '';
+                document.getElementById('cfg_operator').value = data.operator_name || '';
+                document.getElementById('cfg_location').value = data.location || '';
+                document.getElementById('cfg_sp_user_id').value = data.sp_user_id || '';
+
+                localFarms = data.farms || [];
+                renderFarms();
+                renderSeqEditor();
+            });
+        }
+
+        function renderSeqEditor() {
+            const container = document.getElementById('seq-editor');
+            container.innerHTML = '';
+            ENTITIES.forEach(ent => {
+                const seq = currentCounters[ent.id] || 0;
+                container.innerHTML += `
+                    <div class="form-group" style="margin:0;">
+                         <label style="font-size: 0.8rem;">${ent.name} (${ent.id})</label>
+                         <input type="number" id="edit_seq_${ent.id}" value="${seq}" style="padding: 4px 8px; font-size: 0.9rem;">
+                    </div>
+                `;
+            });
+        }
+
+        function renderFarms() {
+            const list = document.getElementById('farm-list');
+            list.innerHTML = '';
+            localFarms.forEach(farm => {
+                const el = document.createElement('div');
+                el.style.display = 'flex';
+                el.style.justifyContent = 'space-between';
+                el.style.alignItems = 'center';
+                el.style.padding = '8px';
+                el.style.background = 'rgba(0, 243, 255, 0.05)';
+                el.style.borderRadius = '4px';
+                el.style.marginBottom = '8px';
+                el.style.border = '1px solid rgba(0, 243, 255, 0.1)';
+
+                el.innerHTML = `
+                    <div>
+                        <span style="color: var(--text-main); font-weight: 700;">${farm.name}</span>
+                        <span style="color: var(--primary); margin-left: 8px; font-family: var(--font-mono);">(${farm.id})</span>
+                    </div>
+                    <button onclick="removeFarm('${farm.id}')" style="background:none; border:none; color: #ef4444; font-weight:bold; cursor: pointer;">&times;</button>
+                `;
+                list.appendChild(el);
+            });
+        }
+
+        function addFarm() {
+            const nameIn = document.getElementById('new_farm_name');
+            const idIn = document.getElementById('new_farm_id');
+            if (nameIn.value && idIn.value) {
+                localFarms.push({ name: nameIn.value, id: idIn.value });
+                renderFarms();
+                nameIn.value = '';
+                idIn.value = '';
+            }
+        }
+
+        function removeFarm(id) {
+            localFarms = localFarms.filter(f => f.id !== id);
+            renderFarms();
+        }
+
+        async function saveSettings() {
+            const settings = {
+                whatt_key: document.getElementById('cfg_whatt_key').value,
+                sp_key: document.getElementById('cfg_sp_key').value,
+                operator_name: document.getElementById('cfg_operator').value,
+                location: document.getElementById('cfg_location').value,
+                sp_user_id: document.getElementById('cfg_sp_user_id').value,
+                farms: localFarms
+            };
+
+            const seqUpdates = {};
+            ENTITIES.forEach(ent => {
+                const el = document.getElementById(`edit_seq_${ent.id}`);
+                if (el) seqUpdates[ent.id] = parseInt(el.value);
+            });
+
+            try {
+                await fetch('/api/settings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(settings)
+                });
+
+                await fetch('/api/counters', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(seqUpdates)
+                });
+
+                currentCounters = seqUpdates;
+                render();
+                closeSettings();
+                showToast("Settings & Sequences Saved");
+                checkStatus();
+
+            } catch (e) {
+                alert("Failed to save settings");
+            }
+        }
+
+        // --- Diagnostics ---
+        function openDiagnostics() {
+            document.getElementById('diagnosticsModal').classList.add('open');
+        }
+        function closeDiagnostics() {
+            document.getElementById('diagnosticsModal').classList.remove('open');
+        }
+        async function runDiagnostics(type) {
+            const out = document.getElementById('diag_output');
+            out.value = "Fetching data...";
+            let url = type === 'teams' ? '/api/whatt/teams' : '/api/whatt/categories?team_id=';
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+                out.value = JSON.stringify(data, null, 2);
+            } catch (e) { out.value = e.message; }
+        }
+
+        // --- Utils & Init ---
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            if (t.childNodes.length > 1) t.childNodes[1].nodeValue = " " + msg;
+            else t.innerHTML = "✓ " + msg;
+            t.className = 'visible';
+            setTimeout(() => t.className = '', 3000);
+        }
+
+        async function copyToClipboard(text) {
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast("Copied: " + text);
+            } catch (e) { console.error(e); }
+        }
+
+        async function fetchTeams() {
+            // Init load of teams and active context
+            try {
+                const [resTeams, resSettings] = await Promise.all([
+                    fetch('/api/whatt/teams'),
+                    fetch('/api/settings')
+                ]);
+                const data = await resTeams.json();
+                const settings = await resSettings.json();
+
+                // Cache farms for modal usage
+                localFarms = settings.farms || [];
+                // Cache location/operator for modal usage
+                if (settings.location) {
+                    const locEl = document.getElementById('cfg_location');
+                    if (locEl) locEl.value = settings.location;
+                }
+                if (settings.operator_name) {
+                    const opEl = document.getElementById('cfg_operator');
+                    if (opEl) opEl.value = settings.operator_name;
+                }
+
+                const sel = document.getElementById('team-select');
+                sel.innerHTML = '<option value="" disabled selected>Select Active Team...</option>';
+                (data.teams || []).forEach(t => {
+                    const opt = document.createElement('option');
+                    opt.value = t.id;
+                    opt.innerText = t.name;
+                    sel.appendChild(opt);
+                });
+
+                if (settings.active_team_id) {
+                    sel.value = settings.active_team_id;
+                    loadContext(settings.active_team_id);
+                } else {
+                    const stored = localStorage.getItem('last_team_id');
+                    if (stored) {
+                        sel.value = stored;
+                        loadContext(stored);
+                    }
+                }
+
+                sel.addEventListener('change', (e) => {
+                    loadContext(e.target.value);
+                    persistContext(e.target.value);
+                });
+
+            } catch (e) { console.error(e); }
+        }
+
+        async function loadContext(teamId) {
+            localStorage.setItem('last_team_id', teamId);
+            document.getElementById('cat-list').innerHTML = '<div style="padding:20px; text-align:center;">Loading...</div>';
+            document.getElementById('prod-list').innerHTML = '<div style="padding:20px; text-align:center;">Loading...</div>';
+
+            fetch(`/api/whatt/categories?team_id=${teamId}`).then(r => r.json()).then(d => renderList('cat-list', d.categories || []));
+            fetch(`/api/whatt/products?team_id=${teamId}`).then(r => r.json()).then(d => renderList('prod-list', d.products || []));
+        }
+
+        async function persistContext(teamId) {
+            fetch('/api/settings', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ active_team_id: teamId })
+            });
+        }
+
+        function renderList(targetId, items) {
+            const el = document.getElementById(targetId);
+            el.innerHTML = '';
+            if (!items.length) {
+                el.innerHTML = '<div style="padding: 20px; color: var(--text-muted); text-align: center;">No items found.</div>';
+                return;
+            }
+            items.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'data-item';
+                const logoHtml = item.logo
+                    ? `<img src="https://whatt.io/storage/logos/${item.logo}" class="data-icon" onerror="this.style.display='none'">`
+                    : `<div class="data-icon" style="background:#334155;"></div>`;
+
+                div.innerHTML = `${logoHtml}
+                <div>
+                    <div style="font-weight: 500; font-size: 0.95rem;">${item.name || item.title || 'Unknown'}</div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted); font-family: monospace;">ID: ${item.id}</div>
+                </div>`;
+                el.appendChild(div);
+            });
+        }
+
+        // Init
+        fetchCounters();
+        checkStatus();
+        fetchTeams();
+    </script>
+
+</body>
+
+</html>

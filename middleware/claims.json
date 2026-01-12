@@ -1,0 +1,72 @@
+[
+    {
+        "id": "PRD-26-00105",
+        "type": "PRD",
+        "name": "Cube Cradle Test",
+        "operator": "Unknown",
+        "timestamp": "2026-01-12T14:44:08.092874"
+    },
+    {
+        "id": "PRD-26-00106",
+        "type": "PRD",
+        "name": "Rectangel cube Cradle test",
+        "operator": "Unknown",
+        "timestamp": "2026-01-12T15:16:14.009762"
+    },
+    {
+        "id": "PRD-26-00107",
+        "type": "PRD",
+        "name": "cube",
+        "operator": "Unknown",
+        "location": "Unknown",
+        "timestamp": "2026-01-12T15:24:42.966654"
+    },
+    {
+        "id": "PRD-26-00101",
+        "type": "PRD",
+        "name": "My first CRADLE",
+        "operator": "Stefan Larsson",
+        "location": "Vellinge R&D",
+        "timestamp": "2026-01-12T15:38:56.287074"
+    },
+    {
+        "id": "PRT-26-00002",
+        "type": "PRT",
+        "name": "sfsdfasdf",
+        "operator": "Stefan Larsson",
+        "location": "Default Location",
+        "timestamp": "2026-01-12T15:42:12.652140"
+    },
+    {
+        "id": "MAC-26-00002",
+        "type": "MAC",
+        "name": "fasdfasdfsdf",
+        "operator": "Stefan Larsson",
+        "location": "Vellinge R&D",
+        "timestamp": "2026-01-12T15:42:20.297469"
+    },
+    {
+        "id": "PRT-26-00003",
+        "type": "PRT",
+        "name": "Cube 1",
+        "operator": "Stefan Larsson",
+        "location": "Vellinge R&D",
+        "timestamp": "2026-01-12T15:53:07.015745"
+    },
+    {
+        "id": "PRT-26-00004",
+        "type": "PRT",
+        "name": "My first Cone circle",
+        "operator": "Stefan Larsson",
+        "location": "Vellinge R&D",
+        "timestamp": "2026-01-12T15:57:36.936465"
+    },
+    {
+        "id": "PRT-26-00005",
+        "type": "PRT",
+        "name": "My cool PART",
+        "operator": "Stefan Larsson",
+        "location": "Vellinge R&D",
+        "timestamp": "2026-01-12T15:57:58.931461"
+    }
+]

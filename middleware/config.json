@@ -1,0 +1,14 @@
+{
+    "whatt_key": "Bearer 263|YkhV3jnEabWbRxF8lq26nqz94g9xa8at6ie11FSC3227f0c4",
+    "sp_key": "21b4d07c-6ff8-4753-aeaf-e1cbaf0d2117",
+    "active_team_id": "1",
+    "operator_name": "Stefan Larsson",
+    "sp_user_id": "20404",
+    "farms": [
+        {
+            "name": "Vellinge R&D",
+            "id": "28872"
+        }
+    ],
+    "location": "Default Location"
+}
